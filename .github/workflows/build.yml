@@ -19,7 +19,8 @@ jobs:
           java-version: 17
       - name: Create Android project
         run: |
-          mkdir www && cp index.html www/index.html
+          mkdir www
+cp "$(find . -maxdepth 2 -name '*.html' | head -n 1)" www/index.html
           npm init -y
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
           npx cap init "فحص صفحات PDF" com.pdfstatus.app --web-dir www
