@@ -20,7 +20,7 @@ jobs:
       - name: Create Android project
         run: |
           mkdir www
-cp "$(find . -maxdepth 2 -name '*.html' | head -n 1)" www/index.html
+          cp "$(find . -maxdepth 2 -name '*.html' | head -n 1)" www/index.html
           npm init -y
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
           npx cap init "فحص صفحات PDF" com.pdfstatus.app --web-dir www
@@ -37,4 +37,5 @@ cp "$(find . -maxdepth 2 -name '*.html' | head -n 1)" www/index.html
           tag_name: v${{ github.run_number }}
           name: PDF Status v${{ github.run_number }}
           files: android/app/build/outputs/apk/debug/app-debug.apk
+          
           
