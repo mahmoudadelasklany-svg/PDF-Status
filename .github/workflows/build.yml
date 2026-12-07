@@ -20,7 +20,10 @@ jobs:
       - name: Create Android project
         run: |
           mkdir www
-          cp "$(find . -maxdepth 2 -name '*.html' | head -n 1)" www/index.html
+          f="$(find . -maxdepth 2 -type f -not -path './.git/*' -not -path './.github/*' -printf '%s %p\n' | sort -rn | head -n 1 | cut -d' ' -f2-)"
+          echo "Using file: $f"
+          cp "$f" www/index.html
+          grep -qi '<html' www/index.html || { echo "ERROR: the largest file in the repo is not an HTML file: $f"; exit 1; }
           npm init -y
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
           npx cap init "فحص صفحات PDF" com.pdfstatus.app --web-dir www
@@ -37,5 +40,3 @@ jobs:
           tag_name: v${{ github.run_number }}
           name: PDF Status v${{ github.run_number }}
           files: android/app/build/outputs/apk/debug/app-debug.apk
-          
-          
